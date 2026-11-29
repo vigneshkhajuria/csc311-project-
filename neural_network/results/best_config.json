@@ -1,0 +1,131 @@
+{
+  "config_id": "h128x64_a0.001_lr0.001_e300_tfidf",
+  "config": {
+    "hidden": [
+      128,
+      64
+    ],
+    "alpha": 0.001,
+    "learning_rate": 0.001,
+    "epochs": 300,
+    "profile": "tfidf"
+  },
+  "preprocessing": {
+    "default": {
+      "likert": "ordinal",
+      "text_weight": "binary",
+      "word_ngrams": 1,
+      "song_chars": false,
+      "min_df": 3,
+      "max_terms": 150,
+      "colour": "palette",
+      "price": "log",
+      "missing_indicators": true,
+      "scale_numeric": true,
+      "min_option_fraction": 0.0
+    },
+    "compact": {
+      "likert": "ordinal",
+      "text_weight": "binary",
+      "word_ngrams": 1,
+      "song_chars": false,
+      "min_df": 5,
+      "max_terms": 75,
+      "colour": "palette",
+      "price": "log",
+      "missing_indicators": true,
+      "scale_numeric": true,
+      "min_option_fraction": 0.0
+    },
+    "bigrams": {
+      "likert": "ordinal",
+      "text_weight": "binary",
+      "word_ngrams": 2,
+      "song_chars": false,
+      "min_df": 3,
+      "max_terms": 150,
+      "colour": "palette",
+      "price": "log",
+      "missing_indicators": true,
+      "scale_numeric": true,
+      "min_option_fraction": 0.0
+    },
+    "tfidf": {
+      "likert": "ordinal",
+      "text_weight": "tfidf",
+      "word_ngrams": 1,
+      "song_chars": false,
+      "min_df": 3,
+      "max_terms": 150,
+      "colour": "palette",
+      "price": "log",
+      "missing_indicators": true,
+      "scale_numeric": true,
+      "min_option_fraction": 0.0
+    }
+  },
+  "classes": [
+    "Baseball",
+    "Basketball",
+    "Soccer"
+  ],
+  "seed": 42,
+  "batch_size": 64,
+  "activation": "relu",
+  "solver": "adam",
+  "chart_ids": {
+    "architecture": [
+      "h16_a0.001_lr0.001_e300_default",
+      "h32_a0.001_lr0.001_e300_default",
+      "h64_a0.001_lr0.001_e300_default",
+      "h128_a0.001_lr0.001_e300_default",
+      "h256_a0.001_lr0.001_e300_default",
+      "h64x32_a0.001_lr0.001_e300_default",
+      "h128x64_a0.001_lr0.001_e300_default"
+    ],
+    "regularization": [
+      "h128x64_a1e-05_lr0.001_e300_default",
+      "h128x64_a0.0001_lr0.001_e300_default",
+      "h128x64_a0.001_lr0.001_e300_default",
+      "h128x64_a0.01_lr0.001_e300_default",
+      "h128x64_a0.1_lr0.001_e300_default",
+      "h256_a1e-05_lr0.001_e300_default",
+      "h256_a0.0001_lr0.001_e300_default",
+      "h256_a0.001_lr0.001_e300_default",
+      "h256_a0.01_lr0.001_e300_default",
+      "h256_a0.1_lr0.001_e300_default"
+    ],
+    "learning_rate": [
+      "h128x64_a0.001_lr0.0001_e300_default",
+      "h128x64_a0.001_lr0.001_e300_default",
+      "h128x64_a0.001_lr0.01_e300_default",
+      "h256_a0.001_lr0.0001_e300_default",
+      "h256_a0.001_lr0.001_e300_default",
+      "h256_a0.001_lr0.01_e300_default"
+    ],
+    "duration": [
+      "h128x64_a0.001_lr0.001_e50_default",
+      "h128x64_a0.001_lr0.001_e100_default",
+      "h128x64_a0.001_lr0.001_e200_default",
+      "h128x64_a0.001_lr0.001_e300_default",
+      "h128x64_a0.001_lr0.001_e500_default"
+    ],
+    "preprocessing": [
+      "h128x64_a0.001_lr0.001_e300_default",
+      "h128x64_a0.001_lr0.001_e300_compact",
+      "h128x64_a0.001_lr0.001_e300_bigrams",
+      "h128x64_a0.001_lr0.001_e300_tfidf"
+    ],
+    "combined": [
+      "h256_a0.001_lr0.001_e300_tfidf",
+      "h128x64_a0.001_lr0.001_e300_tfidf",
+      "h128x64_a0.1_lr0.001_e300_tfidf",
+      "h128x64_a0.001_lr0.001_e100_tfidf"
+    ]
+  },
+  "finalists": [
+    "h128x64_a0.001_lr0.001_e300_tfidf",
+    "h128x64_a0.001_lr0.001_e100_tfidf"
+  ],
+  "tie_margin": 0.003
+}
