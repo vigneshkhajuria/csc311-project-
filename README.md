@@ -55,6 +55,16 @@ regenerate it by running the script; it takes a couple of seconds).
   at prediction time) — train with whatever you want, then save the learned parameters to a file and
   have `pred.py` load them at runtime.
 
+## Shared preprocessing
+
+Model developers can use `data_split.py` for the canonical seed-42, respondent-level
+development split and five grouped folds. Fit `SurveyPreprocessor` from `preprocessing.py`
+on each fold's training rows and reuse it for validation and prediction.
+
+- [Pipeline API, model examples and reproduction commands](PREPROCESSING.md)
+- [Independent development data exploration](docs/EDA_FINDINGS.md)
+- [Preprocessing decisions and grouped CV results](docs/PREPROCESSING_DECISIONS.md)
+
 ## Before submitting
 
 Per the course instructions, `code.zip` should contain the `.py`/`.ipynb` files used to develop the
