@@ -33,9 +33,56 @@ The search starts with seven architectures at a shared setting. It then tunes L2
 
 See the [selected configuration](results/best_config.json) and [findings](results/FINDINGS.md) for scores and the trade-offs behind the choice.
 
-## Later NumPy inference
+## Deployment candidate
 
-Refit the selected configuration and its corresponding encoder on the same authorized training rows. Preserve the exact fitted encoder and feature order, `MLPClassifier.coefs_` and `intercepts_` in forward layer order, and `classes_` as the probability column order. Apply each affine transform and ReLU to hidden layers, followed by the output affine transform and a numerically stable softmax. Deployment export and parity testing are separate work.
+The export refits the selected TF-IDF encoder and MLP from `results/best_config.json` on all 696 canonical development rows. The fitted network has widths **484 → 128 → 64 → 3** and **70,531 trainable parameters**. It uses ReLU, softmax, Adam, learning rate 0.001, batch size 64, L2 alpha 0.001 and seed 42. It completed 300 epochs and emitted the maximum-iteration warning. Export used Python 3.14.4, NumPy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1, SciPy 1.18.1 and threadpoolctl 3.8.0.
+
+Run from the repository root.
+
+```bash
+python -m neural_network.export
+python -m unittest neural_network.test_deployment neural_network.test_mlp -v
+python -m unittest discover -s tests -v
+```
+
+`export.py` accepts `--out DIRECTORY` to regenerate the two artifacts elsewhere. The committed candidate loads from `neural_network/artifacts/`.
+
+| Artifact | Contents | Size |
+| --- | --- | ---: |
+| `mlp_model.npz` | Three float64 weight matrices and bias vectors, class and feature order, training configuration and versions | 547,557 bytes |
+| `mlp_preprocessing.npz` | Fitted TF-IDF encoder, vocabulary and numeric statistics from the 696 development rows | 3,798 bytes |
+
+Both archives load with pickle disabled. The model verifies that the encoder has the expected artifact digest and feature order. The probability columns are Baseball, Basketball, and Soccer in that order.
+
+### Inference API
+
+```python
+from neural_network.inference import NumpyMLP
+from neural_network.pred_mlp import predict_all
+
+model = NumpyMLP.load()
+# Given a raw DataFrame with the survey question headers:
+# model.predict_proba(raw)              # shape (n_rows, 3), in model.classes_ order
+# model.predict(raw)                    # shape (n_rows,)
+# model.predict_proba_encoded(encoded)  # shape (n_rows, 3)
+# model.predict_encoded(encoded)        # shape (n_rows,)
+# predict_all("survey.csv")             # list[str] in CSV row order
+```
+
+Encoded matrices must use `model.feature_names_` in order. Read CSVs as strings with literal missing markers preserved if using the DataFrame API. The CSV entry point already does this. It accepts extra columns and optional labels, retains all rows, and resolves artifact paths relative to its own source. From the repository root it can also be run directly with `python -m neural_network.pred_mlp survey.csv`.
+
+### Standalone submission and integration
+
+```bash
+python -m neural_network.stage_submission /tmp/csc311-mlp-submission
+python /tmp/csc311-mlp-submission/pred.py /absolute/path/to/survey.csv
+```
+
+Stage into a new or empty directory. The resulting package contains `pred.py`, `inference.py`, `preprocessing.py`, and both NPZ files under `artifacts/`. Keep this layout. It runs with Python 3.10 or later and compatible NumPy and pandas. Import `predict_all` from the staged `pred.py` for the course entry point.
+
+The staged package was **570,825 bytes**, below the 10 MB limit. In the test environment, 60 predictions took **0.295 s** from a fresh Python process, of which **0.014 s** was inside `predict_all` including loading the artifacts and CSV. The standalone test ran from a different directory with ML imports and network use blocked. Against scikit-learn on 696 development rows and two synthetic rows, the largest absolute probability difference was **0.0** in the recorded run (tolerance `1e-12`), with **100% label agreement**. This comparison measures numerical parity.
+
+If the group selects this MLP, use the staged files as the submission package. Perform the group's agreed final evaluation before any optional refit on the full released training dataset. If the group authorizes that refit, train and export the paired encoder and model together, then repeat parity and standalone checks on the resulting package.
 
 ## Limitations
 
