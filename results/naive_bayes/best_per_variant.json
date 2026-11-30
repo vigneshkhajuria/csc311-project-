@@ -1,0 +1,154 @@
+{
+ "multinomial": {
+  "config": {
+   "likert": "onehot",
+   "text_weight": "tfidf",
+   "word_ngrams": 1,
+   "song_chars": false,
+   "min_df": 2,
+   "max_terms": 300,
+   "colour": "palette",
+   "price": "log",
+   "missing_indicators": true,
+   "scale_numeric": false,
+   "min_option_fraction": 0.0
+  },
+  "hp_name": "alpha",
+  "hp": 0.3,
+  "acc": 0.9221708294788776,
+  "acc_sd": 0.03009782568801448,
+  "f1": 0.9221738292869481,
+  "f1_sd": 0.03026952826441541,
+  "ll": 0.23935423595236244,
+  "tr_f1": 0.9468624599649293,
+  "fold_f1": [
+   0.9574,
+   0.9437,
+   0.89,
+   0.9275,
+   0.8922
+  ],
+  "fold_acc": [
+   0.9574,
+   0.9433,
+   0.8913,
+   0.9275,
+   0.8913
+  ],
+  "n_features": 696
+ },
+ "complement": {
+  "config": {
+   "likert": "ordinal",
+   "text_weight": "tfidf",
+   "word_ngrams": 1,
+   "song_chars": false,
+   "min_df": 2,
+   "max_terms": 300,
+   "colour": "palette",
+   "price": "log",
+   "missing_indicators": true,
+   "scale_numeric": false,
+   "min_option_fraction": 0.0
+  },
+  "hp_name": "alpha",
+  "hp": 0.3,
+  "acc": 0.922386679000925,
+  "acc_sd": 0.013844999026697814,
+  "f1": 0.9226308867240063,
+  "f1_sd": 0.013721261415217954,
+  "ll": 0.24368989851103168,
+  "tr_f1": 0.9474087804922396,
+  "fold_f1": [
+   0.9432,
+   0.9085,
+   0.9125,
+   0.9277,
+   0.9213
+  ],
+  "fold_acc": [
+   0.9433,
+   0.9078,
+   0.913,
+   0.9275,
+   0.9203
+  ],
+  "n_features": 684
+ },
+ "bernoulli": {
+  "config": {
+   "likert": "ordinal",
+   "text_weight": "binary",
+   "word_ngrams": 1,
+   "song_chars": false,
+   "min_df": 3,
+   "max_terms": 150,
+   "colour": "text",
+   "price": "raw",
+   "missing_indicators": true,
+   "scale_numeric": true,
+   "min_option_fraction": 0.0
+  },
+  "hp_name": "alpha",
+  "hp": 3.0,
+  "acc": 0.9208448967005859,
+  "acc_sd": 0.03791242363036235,
+  "f1": 0.9207559686884934,
+  "f1_sd": 0.03790953339628179,
+  "ll": 0.30010786399690537,
+  "tr_f1": 0.9338266864373578,
+  "fold_f1": [
+   0.9432,
+   0.9293,
+   0.9275,
+   0.9489,
+   0.8549
+  ],
+  "fold_acc": [
+   0.9433,
+   0.9291,
+   0.9275,
+   0.9493,
+   0.8551
+  ],
+  "n_features": 451
+ },
+ "gaussian": {
+  "config": {
+   "likert": "ordinal",
+   "text_weight": "tfidf",
+   "word_ngrams": 2,
+   "song_chars": false,
+   "min_df": 2,
+   "max_terms": 300,
+   "colour": "palette",
+   "price": "raw",
+   "missing_indicators": true,
+   "scale_numeric": false,
+   "min_option_fraction": 0.0
+  },
+  "hp_name": "var_smoothing",
+  "hp": 1e-07,
+  "acc": 0.9182238667900092,
+  "acc_sd": 0.022440375235713773,
+  "f1": 0.9186367261510859,
+  "f1_sd": 0.022025064210508993,
+  "ll": 0.5258329124932167,
+  "tr_f1": 0.9337887398606085,
+  "fold_f1": [
+   0.9228,
+   0.887,
+   0.9421,
+   0.9341,
+   0.9071
+  ],
+  "fold_acc": [
+   0.922,
+   0.8865,
+   0.942,
+   0.9348,
+   0.9058
+  ],
+  "n_features": 964
+ }
+}
