@@ -1,0 +1,32 @@
+{
+  "scope": "dev",
+  "n_rows": 696,
+  "params": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "max_features": "log2",
+    "criterion": "gini",
+    "bootstrap": true,
+    "random_state": 42
+  },
+  "encoder": "PreprocessingConfig()",
+  "n_features": 484,
+  "n_nodes": 136866,
+  "max_depth_reached": 53,
+  "fit_seconds": 0.617,
+  "model_bytes": 1100203,
+  "encoder_bytes": 2374,
+  "parity": {
+    "train": {
+      "rows": 696,
+      "max_abs_prob_diff": 2.7755575615628914e-17,
+      "label_agreement": 1.0
+    },
+    "reserved": {
+      "rows": 174,
+      "max_abs_prob_diff": 0.0,
+      "label_agreement": 1.0
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "params": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "max_features": "log2"
+  },
+  "profile": "default",
+  "seed": 42,
+  "n_dev": 696,
+  "n_test": 174,
+  "n_features": 484,
+  "nodes": 136866,
+  "test": {
+    "accuracy": 0.9022988505747126,
+    "macro_f1": 0.9022151980058079,
+    "log_loss": 0.4355655669311061,
+    "correct": 157,
+    "total": 174,
+    "per_class": {
+      "Baseball": {
+        "precision": 0.8709677419354839,
+        "recall": 0.9310344827586207,
+        "f1": 0.9,
+        "support": 58
+      },
+      "Basketball": {
+        "precision": 0.8852459016393442,
+        "recall": 0.9310344827586207,
+        "f1": 0.907563025210084,
+        "support": 58
+      },
+      "Soccer": {
+        "precision": 0.9607843137254902,
+        "recall": 0.8448275862068966,
+        "f1": 0.8990825688073395,
+        "support": 58
+      }
+    },
+    "confusion": [
+      [
+        54,
+        4,
+        0
+      ],
+      [
+        2,
+        54,
+        2
+      ],
+      [
+        6,
+        3,
+        49
+      ]
+    ]
+  },
+  "top_importances": [
+    [
+      "venue:indoor facility",
+      0.04293700875234869
+    ],
+    [
+      "colour:green",
+      0.03881163538280864
+    ],
+    [
+      "colour:orange",
+      0.03787601615027116
+    ],
+    [
+      "song:waka",
+      0.03477766717362729
+    ],
+    [
+      "season:winter",
+      0.03213768907659333
+    ],
+    [
+      "ease",
+      0.029790564328639923
+    ],
+    [
+      "music:latin",
+      0.027479581826552663
+    ],
+    [
+      "colour:blue",
+      0.02635163678293184
+    ],
+    [
+      "price",
+      0.025075087624179516
+    ],
+    [
+      "music:hip-hop or rap",
+      0.02503449757687306
+    ],
+    [
+      "injury",
+      0.022937294343732997
+    ],
+    [
+      "individual",
+      0.020807291871428043
+    ],
+    [
+      "food:hotdog",
+      0.01901063834900514
+    ],
+    [
+      "venue:at home or nearby",
+      0.01873156840090257
+    ],
+    [
+      "strategy",
+      0.015970158444435483
+    ]
+  ]
+}
