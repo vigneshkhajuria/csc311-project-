@@ -285,6 +285,3 @@ python figures.py
 
 Results append to `results/cv_results.csv`, so delete it before a full rerun. The total compute was about 15 minutes on 2 CPU cores.
 
-## 13. AI disclosure
-
-Claude (Anthropic) read the README, `PREPROCESSING.md`, the proposal and the course instructions. It wrote the `random_forest/` code, ran all experiments, chose settings using the rules above, produced the figures, and drafted this log from the recorded result files. The student should confirm and take responsibility for these decisions before they go into the report.
