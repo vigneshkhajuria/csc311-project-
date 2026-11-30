@@ -1,0 +1,9 @@
+{
+  "config_id": "t300_dNone_l1_flog2",
+  "params": {"n_estimators": 300, "max_depth": null, "min_samples_leaf": 1, "max_features": "log2"},
+  "fixed": {"criterion": "gini", "bootstrap": true, "min_samples_split": 2, "class_weight": null},
+  "profile": "default",
+  "seed": 42,
+  "selection_rule": "max mean 5-fold grouped CV validation macro-F1 (seed 42); within 0.003 of max prefer fewer mean tree nodes, then lower fold SD, then higher accuracy; robustness checked with seeds 7 and 311",
+  "frozen_before_reserve_scoring": true
+}
