@@ -1,0 +1,87 @@
+{
+  "evaluation": "canonical reserved internal test",
+  "config_id": "h128x64_a0.001_lr0.001_e300_tfidf",
+  "split": {
+    "seed": 42,
+    "reserved_fraction": 0.2,
+    "respondents": 58
+  },
+  "artifact_sha256": {
+    "mlp_model.npz": "08f3bde6108e6fa9578b2a014978b1c3e2db2bcea08ad65a56d63f263648c57f",
+    "mlp_preprocessing.npz": "3e699f37490b8f0fe9578c9bd8163294df9b42e3fe9af23d1a68687ba82a019f"
+  },
+  "metrics": {
+    "accuracy": 0.9022988505747126,
+    "macro_f1": 0.9024220032840722,
+    "log_loss": 0.6172092331650848,
+    "rows": 174,
+    "class_order": [
+      "Baseball",
+      "Basketball",
+      "Soccer"
+    ],
+    "per_class": {
+      "Baseball": {
+        "precision": 0.896551724137931,
+        "recall": 0.896551724137931,
+        "f1": 0.896551724137931,
+        "support": 58
+      },
+      "Basketball": {
+        "precision": 0.8709677419354839,
+        "recall": 0.9310344827586207,
+        "f1": 0.9,
+        "support": 58
+      },
+      "Soccer": {
+        "precision": 0.9444444444444444,
+        "recall": 0.8793103448275862,
+        "f1": 0.9107142857142857,
+        "support": 58
+      }
+    },
+    "confusion_matrix": [
+      [
+        52,
+        5,
+        1
+      ],
+      [
+        2,
+        54,
+        2
+      ],
+      [
+        4,
+        3,
+        51
+      ]
+    ],
+    "correct": 157,
+    "incorrect": 17
+  },
+  "previous_five_fold_development_cv": {
+    "accuracy": {
+      "mean": 0.9224791859389455,
+      "sample_sd": 0.009967714982809968,
+      "reserved_minus_mean": -0.020180335364232915,
+      "pooled_oof": 0.9224137931034483
+    },
+    "macro_f1": {
+      "mean": 0.9221369467491947,
+      "sample_sd": 0.009811558627176278,
+      "reserved_minus_mean": -0.01971494346512248,
+      "pooled_oof": 0.9221378733939632
+    },
+    "log_loss": {
+      "mean": 0.3444225674407447,
+      "sample_sd": 0.08373865098550193,
+      "reserved_minus_mean": 0.2727866657243401,
+      "pooled_oof": 0.3444975753688047
+    }
+  },
+  "limitations": [
+    "Earlier project EDA used different splits, so some canonical reserve rows may have been exposed historically.",
+    "The official instructor test set remains unseen."
+  ]
+}

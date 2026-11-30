@@ -185,6 +185,34 @@ Mean training accuracy was 0.9943 and training macro-F1 was 0.9943. The mean tra
 
 ## Limits and disclosure
 
-The pooled accuracy is a preliminary development estimate. The same folds were used to choose settings, which can make this estimate optimistic. Earlier split protocols may have exposed parts of the current reserve. This run did not inspect reserve features, train on them or score them. The instructor test set remains unseen. Class associations for songs, colour and venue may shift between the student and instructor populations. The earlier fixed logistic and forest references reached mean macro-F1 of 0.914 and 0.909 respectively. A team-wide comparison still needs the tuned alternatives.
+The pooled accuracy is a preliminary development estimate. The same folds were used to choose settings, which can make this estimate optimistic. Earlier split protocols may have exposed parts of the current reserve. The development search and cross-validation used only the development rows. The instructor test set remains unseen. Class associations for songs, colour and venue may shift between the student and instructor populations. The earlier fixed logistic and forest references reached mean macro-F1 of 0.914 and 0.909 respectively. A team-wide comparison still needs the tuned alternatives.
 
 OpenAI Codex inspected the shared pipeline, implemented and ran the MLP search and evaluation, wrote and ran tests, and prepared this evidence from the measured results.
+
+## Canonical reserved internal test evaluation
+
+The frozen TF-IDF MLP and its fitted encoder were loaded from the deployment artifacts. NumPy inference scored all 174 reserved observations from 58 respondents using the canonical seed-42 split. The artifacts were fitted on the 696 development observations. Model selection was completed before this evaluation. [Aggregate results and artifact hashes](test_results.json)
+
+The model classified **157 of 174 observations correctly**, with **17 errors**.
+
+| Metric | Reserved test | Previous development CV mean ± sample SD | Previous pooled OOF | Test minus CV mean |
+| --- | ---: | ---: | ---: | ---: |
+| Accuracy | 0.9023 | 0.9225 ± 0.0100 | 0.9224 | −0.0202 |
+| Macro-F1 | 0.9024 | 0.9221 ± 0.0098 | 0.9221 | −0.0197 |
+| Log loss | 0.6172 | 0.3444 ± 0.0837 | 0.3445 | +0.2728 |
+
+Reserved accuracy was 2.02 percentage points below the previous mean CV accuracy. The higher log loss indicates weaker probability assignments to the true classes on this split. The CV sample SDs describe variation among development folds.
+
+| Sport | Precision | Recall | F1 | Support |
+| --- | ---: | ---: | ---: | ---: |
+| Baseball | 0.8966 | 0.8966 | 0.8966 | 58 |
+| Basketball | 0.8710 | 0.9310 | 0.9000 | 58 |
+| Soccer | 0.9444 | 0.8793 | 0.9107 | 58 |
+
+| Actual / Predicted | Baseball | Basketball | Soccer |
+| --- | ---: | ---: | ---: |
+| Baseball | 52 | 5 | 1 |
+| Basketball | 2 | 54 | 2 |
+| Soccer | 4 | 3 | 51 |
+
+Earlier project EDA used different splits, so some observations in the canonical internal reserve may have been exposed historically. The official instructor test set remains unseen.
