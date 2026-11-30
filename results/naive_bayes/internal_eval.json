@@ -1,0 +1,55 @@
+{
+ "cv_train_acc_mean": 0.9471878329942844,
+ "cv_train_acc_sd": 0.007005400340451589,
+ "cv_train_acc_folds": [
+  0.9459,
+  0.9387,
+  0.9552,
+  0.9427,
+  0.9534
+ ],
+ "n_test_rows": 174,
+ "n_test_respondents": 58,
+ "test_acc": 0.9137931034482759,
+ "test_macro_f1": 0.9145912910618793,
+ "test_log_loss": 0.29102539085770535,
+ "test_per_class": {
+  "Baseball": {
+   "precision": 0.8689,
+   "recall": 0.9138,
+   "f1": 0.8908
+  },
+  "Basketball": {
+   "precision": 0.8852,
+   "recall": 0.931,
+   "f1": 0.9076
+  },
+  "Soccer": {
+   "precision": 1.0,
+   "recall": 0.8966,
+   "f1": 0.9455
+  }
+ },
+ "test_confusion": [
+  [
+   53,
+   5,
+   0
+  ],
+  [
+   4,
+   54,
+   0
+  ],
+  [
+   4,
+   2,
+   52
+  ]
+ ],
+ "classes": [
+  "Baseball",
+  "Basketball",
+  "Soccer"
+ ]
+}

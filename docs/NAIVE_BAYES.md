@@ -1,7 +1,42 @@
 # Naive Bayes: results and decisions (shared preprocessing interface)
 
-Built on `data_split.py` + `preprocessing.py` from `main`. Development rows only (696 rows, 232 respondents), the team's `grouped_cv` folds, encoder re-fit on the training part of every fold. **The reserved respondents were never used.**
+Built on `data_split.py` + `preprocessing.py` from `main`. Development rows only (696 rows, 232 respondents), the team's `grouped_cv` folds, encoder re-fit on the training part of every fold. **The reserved respondents were not used for any tuning or selection; they were scored exactly once, after the model was fixed (section 0).**
 Selection metric: mean validation **macro-F1** (accuracy as tie-break). Files: `nb_tune.py` (search), `nb_final.py` (stats, figures, export); outputs in `results/naive_bayes/`.
+
+## 0. Standardized metrics (team checklist)
+
+Shared infrastructure: seed-42 80/20 respondent split (696 development / 174 reserved rows), five-fold `GroupKFold`, preprocessing fitted separately inside each training fold. Model: **Complement NB**, `alpha=0.3`, encoder = interface defaults except `text_weight="tfidf"`, `min_df=2`, `max_terms=300`, `scale_numeric=False`.
+
+| Required metric | Naive Bayes |
+| --- | --- |
+| Mean CV training accuracy | **94.7 % ± 0.7** (folds: 94.6, 93.9, 95.5, 94.3, 95.3) |
+| Mean CV validation accuracy ± SD | **92.2 % ± 1.4** |
+| Mean CV validation macro-F1 ± SD | **92.3 % ± 1.4** |
+| Individual validation fold scores (accuracy / macro-F1) | 94.3, 90.8, 91.3, 92.8, 92.0 / 94.3, 90.8, 91.2, 92.8, 92.1 |
+| Internal test accuracy (174 reserved rows, scored once) | **91.4 %** |
+| Internal test macro-F1 | **91.5 %** |
+| Per-class precision / recall / F1 | CV (pooled out-of-fold) in section 1; internal test below |
+| Confusion matrix | CV in section 1; internal test below |
+| Log loss | validation 0.244; internal test 0.291 |
+| Selected hyperparameters | `alpha=0.3`; encoder options above; search = 4 NB variants x one-at-a-time preprocessing options x smoothing grid (section 2) |
+
+Training accuracy (94.7 %) is about 2.5 points above validation (92.2 %), so the model overfits only slightly. The internal test score (91.4 %) agrees with the shuffled-fold estimate (about 91 %); the 174-row test set is small (58 respondents), so treat one point of difference as noise.
+
+Internal test per-class results and confusion matrix (rows = true, columns = predicted):
+
+| Class | Precision | Recall | F1 |
+| --- | --- | --- | --- |
+| Baseball | 86.9 | 91.4 | 89.1 |
+| Basketball | 88.5 | 93.1 | 90.8 |
+| Soccer | 100.0 | 89.7 | 94.5 |
+
+| | Baseball | Basketball | Soccer |
+| --- | --- | --- | --- |
+| **Baseball** | 53 | 5 | 0 |
+| **Basketball** | 4 | 54 | 0 |
+| **Soccer** | 4 | 2 | 52 |
+
+Reproduce with `python nb_internal_eval.py` (after `nb_tune.py` and `nb_final.py`); output in `results/naive_bayes/internal_eval.json`.
 
 ## 1. Headline numbers (use these for the team comparison)
 
@@ -70,7 +105,7 @@ Soccer has the lowest recall (89.2 %): 16 Soccer rows are called Baseball and 9 
 
    Kept: **`scale_numeric=False`** (required: Multinomial/Complement NB reject negative inputs and standardized columns are negative), **`text_weight="tfidf"`** (down-weights words used in many answers), **larger vocabulary `min_df=2, max_terms=300`** (NB handles many sparse words well and each rare word like a song or food term adds evidence). Kept as default: log price (`raw` and `clip` lose 9-11 points here, because without scaling a price in the thousands swamps the 0/1 features; log keeps it comparable), missing-value flags (removing them loses 0.6 points), palette colour, ordinal Likert, unigrams. Bigrams and `colour="text"` helped when tried alone at the start, but did not improve the score on top of the changes already kept (the search only keeps a change that strictly improves the current best).
 5. **Fair comparison with the other families.** Tune each family on the *same* `grouped_cv` folds with the same metric before comparing, and compare the 91.0 % shuffled-fold figure, or re-score every family on the same shuffled splits, rather than a number that was selected on the team folds. The interface docs report untuned fixed-parameter results (logistic 91.4 %, forest 90.9 %); those are not comparable with a tuned figure.
-6. **Limitations to mention.** 720 configuration-and-smoothing combinations scored on the same five folds, so the headline score is optimistic by roughly 1 point (see the shuffled-fold check). Folds share training data, so SDs are not confidence intervals. Songs and cultural references may behave differently in the instructor's population. All scores are plain per-row predictions: no reserved respondents and no per-student post-processing were used.
+6. **Limitations to mention.** 720 configuration-and-smoothing combinations scored on the same five folds, so the headline score is optimistic by roughly 1 point (see the shuffled-fold check). Folds share training data, so SDs are not confidence intervals. Songs and cultural references may behave differently in the instructor's population. All scores are plain per-row predictions with no per-student post-processing. The reserved rows were scored once, after selection, and must not be used to tune further (the interface docs note the local reserve may overlap earlier project work).
 
 ## 3. Using it (interface + submission)
 

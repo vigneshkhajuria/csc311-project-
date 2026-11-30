@@ -67,7 +67,7 @@ on each fold's training rows and reuse it for validation and prediction.
 
 ## Naive Bayes (branch `naive-bayes`)
 
-Tuned on the shared preprocessing interface, development rows only, with the team's `grouped_cv` folds (the reserved respondents were never used).
+Tuned on the shared preprocessing interface, development rows only, with the team's `grouped_cv` folds (the reserved respondents were used only once, for the final internal test score).
 
 | | |
 | --- | --- |
@@ -75,6 +75,8 @@ Tuned on the shared preprocessing interface, development rows only, with the tea
 | Encoder config | interface defaults except `text_weight="tfidf"`, `min_df=2`, `max_terms=300`, `scale_numeric=False` (684 features) |
 | CV accuracy (5 team folds) | **92.2 ± 1.4 %** (macro-F1 92.3 ± 1.4 %, log loss 0.244) |
 | Honest estimate | **about 91 %** on three other shuffled grouped splits (the 92.2 % was selected on the team folds) |
+| Internal test (174 reserved rows, scored once) | **91.4 % accuracy, 91.5 % macro-F1** |
+| CV training accuracy | 94.7 % (slight overfitting) |
 | Untuned default | about 89 % |
 
 All four NB variants (Multinomial, Complement, Bernoulli, Gaussian) were tuned the same way and are statistically tied (91.9-92.3 %). Full statistics, per-class results, the decision log and the reasoning for every choice are in [docs/NAIVE_BAYES.md](docs/NAIVE_BAYES.md).
@@ -82,6 +84,7 @@ All four NB variants (Multinomial, Complement, Bernoulli, Gaussian) were tuned t
 ```bash
 python nb_tune.py     # ~70 s: variant x preprocessing x smoothing search -> results/naive_bayes/all_trials.csv
 python nb_final.py    # stats, stability check, figures, numpy-only export -> results/naive_bayes/
+python nb_internal_eval.py   # CV training accuracy + one-time internal test evaluation -> results/naive_bayes/internal_eval.json
 ```
 
 `results/naive_bayes/export/` holds `survey_params.npz`, `nb_params.npz` and `nb_predict.py`, a numpy/pandas-only predictor that matches scikit-learn to 1e-14. To use NB in `pred.py`, bundle those with `preprocessing.py` (about 20 KB of model files).
